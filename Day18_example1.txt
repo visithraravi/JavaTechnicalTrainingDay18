@@ -1,0 +1,11 @@
+public class Main {
+  public static int naturalNumbers(int n)
+  {
+    if(n==0) return 0;//base case
+    return n + naturalNumbers(n-1);//recursive call
+  }
+  
+    public static void main(String[] args) {
+      System.out.println("Sum of Natural Numbers : "+naturalNumbers(10));
+    }
+}

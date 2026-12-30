@@ -1,0 +1,32 @@
+class Solution {
+    int idx=0;
+    public String decode(String s) {
+        StringBuilder res=new StringBuilder();
+        while(idx<s.length()&& s.charAt(idx)!=']')
+        {
+            int cnt=0;
+            char ch=s.charAt(idx);
+            if(Character.isDigit(ch)){
+                 cnt=0;
+            while(idx<s.length() && Character.isDigit(s.charAt(idx)))
+            {
+                cnt =cnt*10+(s.charAt(idx)-'0');
+                idx++;
+            }
+            idx++;
+            String de=decode(s);
+            idx++;
+            for(int i=0;i<cnt;i++)
+            res.append(de);
+            }
+            else{
+                res.append(ch);
+                idx++;
+            }
+        }
+        return res.toString();
+    }
+     public String decodeString(String s) {
+           return decode(s);
+    }
+}

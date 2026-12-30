@@ -1,0 +1,28 @@
+class Solution {
+TreeSet<Integer> set=new TreeSet<>();
+void generate(int[] arr, int num,int cnt, int i,int j)
+{
+if(cnt==3)
+{
+if(num%2==0) set.add(num);
+return;
+}
+for(int k = 0 ;k<arr.length;k++)
+{
+if(cnt==0 && arr[k]==0) continue;
+if(cnt==2 && arr[k]%2!=0) continue;
+if(cnt==1 && k==i) continue;
+if(cnt==2 && (k==i|| k==j)) continue;
+if(cnt==1)
+generate(arr, num * 10 + arr[k], cnt + 1, i, k);
+else if(cnt==0)
+generate(arr, num * 10 + arr[k], cnt + 1, k, j);
+else
+generate(arr, num* 10 + arr[k], cnt + 1, i, j);
+}
+}
+public int[] findEvenNumbers(int[] digits){
+    generate(digits,0,0,0,0);
+    return set.stream().mapToInt(Integer::intValue).toArray();
+}
+}

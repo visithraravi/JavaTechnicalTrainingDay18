@@ -1,0 +1,12 @@
+class Solution {
+    public static int eliminate(int n,boolean left)
+    {
+       if(n==1) return 1;
+       int res=2*eliminate(n/2,!left);
+       if(!left && n%2 ==0 ) res=res-1;
+       return res; 
+    }
+    public int lastRemaining(int n) {
+        return eliminate(n,true);
+    }
+}

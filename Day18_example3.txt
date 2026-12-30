@@ -1,0 +1,14 @@
+class Main {
+    static void printDescending(int n) {
+        if (n < 1) {
+            return; // base case: stop when below 1
+        }
+        System.out.print(n + " ");
+        printDescending(n - 1); // recursive call
+    }
+
+    public static void main(String[] args) {
+        int n = 600;
+        printDescending(n);
+    }
+}

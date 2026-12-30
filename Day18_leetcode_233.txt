@@ -1,0 +1,17 @@
+class Solution {
+    long count(int n,long idx)
+    {
+        if(idx>n) return 0;
+        long h= n/(idx*10);
+        long l=n%idx;
+        long cur=(n/idx) % 10;
+        long res;
+        if(cur==0) res =h*idx;
+        else if(cur==1) res =h*idx+l+1;
+        else res=(h+1)*idx;
+        return res+count(n,idx*10);
+    }
+    public int countDigitOne(int n) {
+        return (int)count(n,1);
+    }
+}
